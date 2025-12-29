@@ -1,0 +1,197 @@
+body {
+    background-image: url("../images/offroad4.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+#titDepor { /* Configurar título deportivas */
+    font-size: 100px;
+    color: white; 
+	font-family: 'Black Ops One';
+	padding-left: 60px;
+	text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5), -2px -2px 4px rgba(0, 0, 0, 0.5);
+	
+}
+
+#contenedor {
+    height: 600px;
+    display: flex;
+    padding-left: 60px;
+    
+}
+
+#textOffroad {
+	border-left: 5px solid rgb(60, 60, 60);
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    padding-left: 25px;
+    padding-right: 25px;
+    height: 600px;
+    width: 700px;
+    background-color: rgba(233, 206, 0, 0.8);
+    color: black;
+    text-align: justify;
+    font-size: 16.8px;
+}
+
+#logos {
+    display: flex;
+    flex-wrap: wrap; /* Permite que los logos pasen a la segunda línea */
+    
+    width: 320px; /* Ajuste del ancho total */
+    gap: 10px; /* Espaciado entre logos */
+    padding-left: 20px;
+}
+
+/* Ajuste de la segunda fila */
+.logo:nth-child(4),
+.logo:nth-child(5),
+.logo:nth-child(6) {
+    margin-top: -25px; /* Sube la fila para encajar en el panal */
+    margin-left: 50px; /* Mueve los elementos a la derecha */
+}
+
+/* Tamaño de los logos */
+.logo {
+    width: 150px;
+    height: 150px;
+}
+.imagenOff {
+    text-align: right;
+    height: 600px;
+}
+
+
+/*CAJAS INFORMACION E IMAGENES*/
+/* Estilo general */
+.caja_info {
+    padding-top: 150px;
+    padding-bottom: 100px;
+    display: flex;
+    width: 100%;
+    height: 600px;
+}
+
+/* Div caja_img con 60% del espacio */
+.caja_img {
+    width: 60%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Posicionamiento absoluto para estilo panal */
+.hexagonal {
+    width: 350px;
+    height: 350px;
+    background-color: #4CAF50; /* Fondo temporal, usa tu imagen aquí */
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    position: absolute;
+}
+
+.hexagonal img {
+    width: 350px;
+    height: 350px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.alt-text {
+    position: absolute;
+    bottom: 50%; /* Coloca el texto dentro del hexágono */
+    left: 50%;
+    width: 80%;
+    text-align: center;
+    transform: translateX(-50%);
+    background-color: rgba(233, 206, 0, 0.949); /* Fondo semi-transparente */
+    color: rgb(0, 0, 0);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 20px;
+    opacity: 0; /* Oculto por defecto */
+    transition: opacity 0.3s ease; /* Suave transición para mostrar/ocultar */
+    pointer-events: none; /* Evita que el texto interfiera con el hover */
+}
+
+.imagen1 { top: 0px; left: 50px; }
+.imagen2 { top: 0px; left: 450px; }
+.imagen3 { top: 300px; left: 250px; }
+.imagen4 { top: 300px; left: 650px; }
+
+/* Div caja_txt con 40% del espacio */
+.caja_txt {
+    width: 45%;
+    height: 93%; /* Aseguramos que tenga el alto total del diseño */
+    display: flex;
+    flex-direction: column; /* Para que el título y el contenido estén en columnas */
+    background-color: #f9f9f9;
+    text-align: center;
+    clip-path: polygon(0% 0%, 15% 0%, 0% 15%, 0% 100%, 100% 100%, 100% 0%);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2); /* Sombra para dar profundidad */
+    overflow: hidden; /* Para evitar desbordamientos */
+}
+
+/* Estilo para la sección del título */
+.titulo {
+    background-color: rgba(233, 206, 0, 0.8); /* Color del fondo del título */
+    font-family: 'Black Ops One';
+    font-size: 30px;
+    width: 100%;
+    height: 16%; /* Ocupa el 15% superior de la caja */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.titulo h3 {
+    color: rgb(34, 34, 34); /* Color del texto del título */
+    font-size: 1.5em; /* Tamaño del texto */
+    margin: 0; /* Eliminar margen por defecto */
+}
+
+/* Estilo para el contenido */
+.contenido {
+    width: 95%;
+    height: 85%; /* Ocupa el resto de la caja */
+    align-items: center;
+    justify-content: center;
+    text-align: justify;
+    padding: 20px;
+}
+.contenido p {
+    font-size: 1.2em;
+    color: #333;
+    line-height: 1.6;
+}
+
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox-img {
+    max-width: 90%;
+    max-height: 90%;
+    border: 3px solid white;
+    box-shadow: 0 0 10px white;
+}
+
+.lightbox .close {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+    font-weight: bold;
+}

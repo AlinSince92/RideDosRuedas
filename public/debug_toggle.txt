@@ -1,0 +1,10 @@
+POST: Array
+(
+    [id_ruta] => 15
+    [action] => remove
+)
+POST: Array
+(
+    [id_ruta] => 15
+    [action] => add
+)

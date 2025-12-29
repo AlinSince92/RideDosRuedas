@@ -1,0 +1,343 @@
+body {
+    background-color: #121212;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #f2f2f2;
+    margin: 0;
+    padding: 0;
+}
+
+.titular {
+    padding-top: 70px;
+    padding-bottom: 70px;
+    text-align: center;
+    font-size: 75px;
+    font-family: "Bodoni Moda SC", serif;
+}
+
+.cuadro-busqueda {
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    border-left: 4px solid #c62828;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 30px auto;
+    max-width: 1000px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.search-form {
+    flex: 1 1 60%;
+    display: flex;
+    gap: 10px;
+}
+
+.search-form input[type="text"] {
+    flex: 1;
+    padding: 10px 15px;
+    border: 1px solid #444;
+    border-radius: 6px;
+    background-color: #121212;
+    color: #f2f2f2;
+    font-size: 1em;
+}
+
+.search-form button {
+    padding: 10px 20px;
+    background-color: #c62828;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.search-form button:hover {
+    background-color: #e53935;
+}
+
+
+.contenedor-resultados {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin: 30px auto;
+    padding: 0 20px;
+    max-width: 1400px;
+}
+
+.resultado-motocicleta {
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #1e1e1e, #2c2c2c);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    gap: 20px;
+}
+
+.info-motocicleta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+}
+
+.imagenes-motocicleta {
+    flex: 1 1 50%;
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    scroll-behavior: smooth;
+    padding-bottom: 10px;
+}
+
+.imagenes-motocicleta::-webkit-scrollbar {
+    height: 8px;
+}
+
+.imagenes-motocicleta::-webkit-scrollbar-thumb {
+    background-color: #c62828;
+    border-radius: 4px;
+}
+
+.miniatura {
+    height: 350px;
+    width: auto;
+    border-radius: 8px;
+    border: 1px solid #333;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.miniatura:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+}
+
+.caracteristicas {
+    flex: 1 1 45%;
+    background-color: #1a1a1a;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid #c62828;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.descripcion {
+    max-height: 200px;
+    overflow-y: auto;
+    background-color: #111;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #333;
+}
+.descripcion:empty::before {
+    content: "Sin descripción disponible.";
+    color: #888;
+    font-style: italic;
+    display: block;
+}
+
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 10px;
+    align-items: flex-start;
+}
+
+.acciones button,
+.boton-like,
+.comentar-btn,
+.toggle-detalles-btn,
+.toggle-comentarios-btn,
+.enviar-comentario-btn {
+    padding: 10px 20px;
+    min-width: 140px;
+    font-size: 0.95em;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+    min-height: 42px;
+    height: auto;
+    line-height: 1.2;
+    white-space: nowrap;
+    flex-shrink: 0;
+    flex-grow: 0;
+}
+
+.boton-like {
+    background-color: #c62828;
+    color: #fff;
+}
+.boton-like:hover {
+    background-color: #e53935;
+}
+
+.comentar-btn,
+.enviar-comentario-btn {
+    background-color: #c62828;
+    color: #fff;
+}
+.comentar-btn:hover,
+.enviar-comentario-btn:hover {
+    background-color: #e53935;
+}
+
+.toggle-detalles-btn {
+    background-color: #2e7d32;
+    color: white;
+}
+.toggle-detalles-btn:hover {
+    background-color: #388e3c;
+}
+
+.toggle-comentarios-btn {
+    background-color: #1565c0;
+    color: white;
+}
+.toggle-comentarios-btn:hover {
+    background-color: #1976d2;
+}
+
+.contenedor-comentarios {
+    display: none;
+    margin-top: 20px;
+    border-top: 1px solid #333;
+    padding-top: 15px;
+    width: 100%;
+    clear: both;
+}
+
+.comentario {
+    background-color: #1f1f1f;
+    border-left: 4px solid #c62828;
+    border: 1px solid #333;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+}
+
+.form-comentario textarea {
+    width: 100%;
+    background-color: #111;
+    border: 1px solid #444;
+    color: #f2f2f2;
+    padding: 10px;
+    border-radius: 6px;
+    resize: vertical;
+}
+
+.form-comentario button {
+    margin-top: 10px;
+    background-color: #c62828;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.form-comentario button:hover {
+    background-color: #e53935;
+}
+
+@media screen and (max-width: 768px) {
+    .info-motocicleta {
+        flex-direction: column;
+    }
+
+    .imagenes-motocicleta {
+        justify-content: center;
+        flex-wrap: nowrap;
+    }
+
+    .miniatura {
+        height: 250px;
+    }
+}
+
+#lightbox {
+    position: fixed;
+    display: none;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.95);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+#lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.4);
+    animation: zoomIn 0.4s ease-out;
+}
+
+#lightbox-close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    font-size: 40px;
+    color: #fff;
+    cursor: pointer;
+    font-weight: bold;
+    z-index: 10000;
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.contenedor-detalles {
+    display: none;
+    margin-top: 15px;
+    border-top: 1px solid #444;
+    padding-top: 15px;
+    background-color: #1a1a1a;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.contenedor-detalles h4 {
+    margin-top: 0;
+    color: #f2f2f2;
+    border-bottom: 1px solid #333;
+    padding-bottom: 5px;
+}
+
+.ficha-tecnica ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0;
+}
+
+.ficha-tecnica li {
+    padding: 5px 0;
+    border-bottom: 1px solid #333;
+    color: #ccc;
+}
+

@@ -1,0 +1,179 @@
+body {
+    background-image: url("../images/scooter.jpeg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+}
+
+.titulo {
+    padding-left: 40px;
+    font-family: "Racing Sans One", sans-serif;
+    font-size: 75px;
+    color: #710000;
+    text-decoration: overline;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.7);
+}
+
+.portada {
+    padding-top: 10px;
+    padding-left: 40px;
+    display: flex;
+    height: 600px;
+    background-color: #11111100;
+    /* fondo oscuro para que resalten las barras */
+    color: white;
+}
+
+.historia {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    width: 50%;
+    padding: 20px;
+    font-size: 18.5px;
+    background-color: #22222273;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(10px);
+    column-count: 3;
+    column-gap: 30px; /* Espacio entre columnas */
+    text-align: justify; /* Estilo periódico, justificado */
+    text-shadow: 2px 2px 4px rgb(0, 0, 0);
+}
+
+.barras {
+
+    width: 50%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding-left: 50px;
+    background-color: #00000000;
+}
+
+.barras div {
+
+    border-radius: 5px 5px 0 0;
+    background: linear-gradient(to top, #a7000000, #710000);
+}
+
+/* Alturas diferentes para el skyline */
+.barra1 {
+    height: 60%;
+    width: 9%;
+
+}
+
+.barra2 {
+    height: 90%;
+    width: 24%;
+    ;
+}
+
+.barra3 {
+    height: 40%;
+    width: 15%;
+
+}
+
+.barra4 {
+    height: 75%;
+    width: 27%;
+    ;
+}
+
+.barra5 {
+    height: 50%;
+    width: 11%;
+
+}
+
+.barra6 {
+    height: 85%;
+    width: 8%;
+
+}
+
+.logos img {
+    height: 125px;
+    width: 125px;
+    position: relative;
+    right: 528px;
+    top: -175px;
+}
+
+
+
+/* Estilo para la sección inferior */
+.caja-moto {
+    display: grid;
+    grid-template-columns: 1fr 2fr 2fr;
+    gap: 15px;
+    background-color: #22222273;
+    padding: 20px;
+    border-radius: 10px;
+    align-items: stretch;
+    color: white;
+}
+
+/* Marca a la izquierda */
+.marca {
+    background: linear-gradient(to left, #710000, #222);
+    font-family: "Racing Sans One", sans-serif;
+    display: flex;
+    width: 200px;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+/* Cuadrícula de imágenes al centro */
+.fotos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.cuadrado {
+    background-color: #cccccc00;
+    aspect-ratio: 1 / 1;
+    border-radius: 5px;
+    background-size: cover;
+    background-position: center;
+}
+
+.cuadrado img {
+    border-radius: 5px;
+    height: 350px;
+    width: 350px;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Texto a la derecha */
+.texto {
+    background-color: #2a2a2a;
+    padding: 50px 20px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    line-height: 1.5;
+    text-align: justify;
+    font-size: 20px;
+}
+
+.alt-text {
+    position: relative;
+    align-self: center;
+    padding: 5px 5px;
+    font-size: 20px;
+    left: 20px;
+    top: -320px;
+    color: #ffffff;
+    background-color: #d50000;
+    opacity: 0; /* Oculto por defecto */
+    transition: opacity 0.3s ease; /* Suave transición para mostrar/ocultar */
+    pointer-events: none; /* Evita que el texto interfiera con el hover */
+}

@@ -1,0 +1,189 @@
+body {
+    background-image: url("../images/custom1.jpeg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+#titClasi { /* Configurar título clasicas */
+    font-size: 100px;
+    color: white; 
+	font-family: 'Dancing Script', cursive;
+	padding-left: 20px;
+	text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5), -2px -2px 4px rgba(0, 0, 0, 0.5);
+    text-align: left;
+	
+}
+#contenedor { /*Aqui se alojan el texto descriptivo y los logos*/
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 300px;
+}
+#textClasicas { /*Texto descriptivo importado de la carpeta text*/
+	border-left: 5px solid white;
+    padding-left: 5px;
+    font-size: 17px;
+    height: 500px;
+    width: 1000px;
+    background-color: rgba(223, 132, 0, 0.8);
+    color: black;
+	padding-top: 10px;
+	padding-left: 5px;
+	padding-right: 5px;
+	font-family: Calibri;
+}
+#logos { /*AQUI SE ALOJAN LOS LOGOS*/
+    
+    position: relative;
+	right: 150px;
+	bottom: 60px;
+}
+.logo { /*ESTILO PARA LOS LOGOS*/
+    width: 120px;
+    height: 120px;
+}
+#revolver {
+	width: 600px;
+    height: 600px;
+    background-image: url("../images/revolver.png");
+	background-size: 600px;
+    background-repeat: no-repeat;
+}
+
+/*POSICION Harley Davidson*/
+#div1{position: absolute; top: 105px; left: 240px;}
+
+/*POSICION Indian Motorcycles*/
+#div2{position: absolute; top: 180px; left: 108px;}
+
+/*POSICION Triumph*/
+#div3{position:absolute; top: 335px; left: 108px;}
+
+/*POSICION Honda*/
+#div4{position: absolute; top: 411px; left: 240px;}
+
+/*POSICION Suzuki*/
+#div5{position: absolute; top: 335px; left: 372px;}
+
+/*POSICION Kawasaki*/
+#div6{position: absolute; top: 180px; left: 372px;}
+
+#division{
+	height: 300px;
+}
+
+.marca { /*ESTILO PARA MARCAS*/
+    position: absolute;
+    padding-top: 70px;
+    top: -250px;
+    padding-left: 10px;
+    font-family: 'Dancing Script', cursive;
+    align-items: center;
+    text-align: center;
+    font-size: 100px;
+    color: white; 
+	text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5), -2px -2px 4px rgba(0, 0, 0, 0.5);
+}
+.info{ /*CONTENEDOR TEXTO E IMAGENES*/
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 750px;
+    gap: 120px;
+    backdrop-filter: blur(5px);
+    background-color: rgba(76, 40, 1, 0.246);
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.historia {
+    /* Estilo visual */
+    background-color: rgba(255, 255, 255, 0.238);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    padding: 20px 40px;
+    font-size: 18px;
+    font-weight: bold;
+
+    /* Layout y dimensiones */
+    height: 95%;
+    width: 40%;
+
+    /* Scroll y comportamiento */
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+
+/* Para que los padres de imágenes tengan posición relativa */
+.lateral {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+}
+
+/* Lightbox */
+.lightbox {
+	display: none;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, 0.8);
+	justify-content: center;
+	align-items: center;
+	z-index: 1000;
+}
+
+.lightbox-img {
+	max-width: 90%;
+	max-height: 80%;
+	border: 5px solid white;
+	border-radius: 10px;
+	box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+}
+
+.lightbox .close {
+	position: absolute;
+	top: 20px;
+	right: 30px;
+	color: #fff;
+	font-size: 40px;
+	cursor: pointer;
+	font-weight: bold;
+}
+
+.espacio {
+    height: 300px;
+}
+
+.img-container {
+	position: relative;
+	width: 350px;
+	height: 350px;
+}
+
+.img-container img {
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.img-container .alt-text {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	background: rgba(223, 134, 0, 0.904);
+	color: #000000;
+	text-align: center;
+	padding: 5px;
+	font-size: 20px;
+	opacity: 0;
+	transition: opacity 0.3s ease;
+	pointer-events: none;
+}
+

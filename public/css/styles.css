@@ -1,0 +1,346 @@
+/* Generales y Resets (al inicio de tu styles.css) */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f0f0; /* Color de fondo suave */
+	/*background-image: url("../images/fondoWeb.jpeg");*/
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Header y Navegación (lo que revisamos antes, pero movido aquí) */
+#menuPrincipal {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #333;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;               /* Coge toda la altura posible */
+    width: 250px;               /* El ancho se limita para ocupar el espacio justo */
+    z-index: 10;              /* Establece la posicion por encima de otros elementos */
+    padding: 20px 10px;         /* Margen 20 superior y margen 10 izquierdo */
+    list-style: none;
+    display: flex;
+    flex-direction: column;     /* Organiza los elementos en columna */
+    align-items: flex-start;    /* Alinea el texto a la izquierda */
+}
+
+#menuPrincipal > li {
+    position: relative;
+}
+
+#menuPrincipal > li a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    transition: background-color 0.3s ease;
+    display: block;
+}
+
+#menuPrincipal > li a:hover {
+    background-color: #555;
+    border-radius: 5px;
+}
+
+.link-perfil { /* Clase para el enlace de perfil */
+    font-weight: bold;
+}
+
+.link-acceder { /* Clase para el enlace de acceso */
+    background-color: #007bff; /* Color de botón */
+    border-radius: 5px;
+    padding: 8px 12px;
+    transition: background-color 0.3s ease;
+}
+.link-acceder:hover {
+    background-color: #0056b3;
+}
+
+
+/* Submenú desplegable */
+.modelos .submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    list-style: none;
+    padding: 10px 0;
+    margin: 0;
+    min-width: 150px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+    /* Animación opcional para el submenú */
+    opacity: 0;
+    transform: translateY(-5px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none; /* Evita interacciones cuando es invisible */
+}
+
+.modelos:hover .submenu {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto; /* Permite interacciones cuando es visible */
+}
+
+.submenu li a {
+    color: #333;
+    text-decoration: none;
+    padding: 8px 15px;
+    display: block;
+    transition: background-color 0.3s ease;
+}
+
+.submenu li a:hover {
+    background-color: #f0f0f0;
+}
+
+/* Media Queries para responsividad móvil */
+@media (max-width: 768px) {
+    #menuPrincipal {
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+    }
+
+    #menuPrincipal > li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .modelos .submenu {
+        position: static;
+        width: 100%;
+        border: none;
+        box-shadow: none;
+        background-color: #f8f8f8;
+    }
+}
+
+/* Estilos para el formulario de login/registro (modal/popup) */
+.formulario {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    z-index: 1001;
+    width: 90%; /* Más responsivo */
+    max-width: 400px; /* Ancho máximo */
+    display: none; /* Por defecto oculto, JS lo muestra */
+    transition: all 0.3s ease-in-out; /* Suavizar aparición/desaparición */
+}
+
+.formulario h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.formulario input {
+    width: calc(100% - 20px); /* Ajuste para padding */
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.formulario button {
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+}
+
+.formulario button:hover {
+    background-color: #0056b3;
+}
+
+.formulario .form-links {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.formulario .form-links a {
+    color: #007bff;
+    text-decoration: none;
+    font-size: 0.9em;
+}
+
+.formulario .form-links a:hover {
+    text-decoration: underline;
+}
+
+.botones { /* Botones para cambiar entre login/registro */
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+.botones button {
+    width: 48%; /* Para que quepan dos con un pequeño espacio */
+}
+
+/* Hero Section (Nueva sección de bienvenida) */
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 600px; /* Altura del banner */
+    background: url('../images/fondoWeb.jpeg') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    margin-top: 60px; /* Para que no se solape con el header fixed */
+    padding: 20px; /* Padding general */
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Oscurece la imagen para que el texto sea legible */
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.hero-content .title {
+    font-size: 3.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    color: #fff; /* Asegura el color blanco si la imagen de fondo lo necesita */
+}
+
+.hero-content .subtitle {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    color: #eee;
+}
+
+.hero-content .hero-description {
+    font-size: 1.1em;
+    margin-bottom: 15px;
+    color: #ccc;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: #ff6f00; /* Naranja vibrante */
+    color: white;
+    padding: 15px 30px;
+    text-decoration: none;
+    border-radius: 50px; /* Botón redondeado */
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-top: 30px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.cta-button:hover {
+    background-color: #e65100;
+    transform: translateY(-3px); /* Pequeño efecto al pasar el ratón */
+}
+
+
+/* Sección de Características / Presentación (anteriormente #presentacion) */
+.features-section {
+    display: flex;
+    flex-wrap: wrap; /* Para que se adapte a diferentes tamaños de pantalla */
+    justify-content: center;
+    align-items: flex-start; /* Alinea los ítems en la parte superior */
+    padding: 40px 20px;
+    gap: 30px; /* Espacio entre los bloques de características */
+    max-width: 1200px;
+    margin: 40px auto; /* Centrar y dar espacio */
+    background-color: #fff; /* Fondo blanco para esta sección */
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.features-list {
+    flex: 2; /* Ocupa más espacio que la imagen */
+    min-width: 300px; /* Ancho mínimo para la lista de descripciones */
+}
+
+.feature-item {
+    padding: 15px;
+    margin-bottom: 20px; /* Espacio entre cada elemento de característica */
+    border-left: 5px solid #007bff; /* Barra de color en el lado izquierdo */
+    background-color: #f9f9f9;
+    border-radius: 5px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Para efecto hover */
+    cursor: pointer; /* Indica que es interactivo */
+}
+
+.feature-item:hover {
+    transform: translateX(5px); /* Pequeño desplazamiento */
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.feature-item h3 {
+    margin-top: 0;
+    color: #333;
+}
+
+.presentation-image-container { /* Anteriormente #imagen */
+    flex: 1;
+    min-width: 250px; /* Ancho mínimo para el contenedor de la imagen */
+    max-width: 400px; /* Ancho máximo para la imagen */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    overflow: hidden; /* Asegura que la imagen no se salga del borde */
+}
+
+.hover-image { /* Anteriormente #imagen img */
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    object-fit: cover; /* Asegura que la imagen cubra el área sin distorsionarse */
+    transition: transform 0.5s ease-in-out; /* Transición suave para el cambio de imagen */
+}
+
+/* Sección de texto adicional */
+.about-section {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    text-align: justify;
+}
+
+.about-section p {
+    margin-bottom: 15px;
+}
+
+/* Footer (ejemplo, puedes añadirlo) */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+}

@@ -1,0 +1,212 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #eaeef1;
+    color: #333;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("../images/fondoMecanica.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/*UBICACION TITULO*/
+header {
+    background: 
+    linear-gradient(90deg, rgba(30, 59, 114, 0.923), rgba(42, 82, 152, 0.841)),
+    url("../images/patronMecanica.jpg");
+    background-position: center -20px;
+    color: #fff;
+    height: 100px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/*TEXTO TITULO*/
+header h1 {
+    margin: 0;
+    font-size: 50px;
+    font-family: "Anta", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+#bienvenida {
+    margin-top: 50px;
+    font-size: 25px;
+    color: #e8f5ff;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    text-align: center;
+    color: #ffffff;
+    text-shadow:
+        2px 2px 6px #000000,    /* sombra negra principal */
+        0 0 8px #606060,        /* resplandor suave */
+        0 0 16px #979797,       /* resplandor intermedio */
+        0 0 32px #000000;       /* resplandor más extendido */
+}
+
+#bienvenida h4 {
+    background-color: #3d5b8f; /* color tipo rotulador amarillo */
+    padding: 0 4px;
+    display: inline;
+    border-radius: 3px;
+}
+
+
+/*UBICACION BOTONES FILTROS*/
+.filtros {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    background: #fff;
+    padding: 1em;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/*BOTONES FILTROS*/
+.filtros button {
+    background: #f0f0f0;
+    border: none;
+    padding: 0.7em 1.2em;
+    margin: 0.3em;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background 0.3s, color 0.3s;
+}
+
+/*BOTON FILTRO SELECCIONADO Y HOVER*/
+.filtros button.active,
+.filtros button:hover {
+    background: #2196f3;
+    color: #fff;
+}
+
+.grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
+    padding: 2em 1em;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/*CUADRO INTRODUCCION--------------------------------------->
+  Estilo del texto, del boton y de su funcion hover*/
+.intro {
+    padding: 1.5em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #f9f9f9;
+}
+
+.intro button {
+    background: #2196f3;
+    color: white;
+    border: none;
+    padding: 0.6em 1.2em;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+.intro button:hover {
+    background: #1976d2;
+}
+
+/*SECCION FILTRO----------------------------------------------*/
+.card {
+    display: none;
+    background: #ffffff00;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+}
+
+/*CAJA POR CONTENIDO*/
+.contenido {
+    display: grid;
+    grid-template-columns: 70% 30%;
+    align-items: stretch;
+}
+
+/*SECCION VIDEO*/
+.card iframe {
+    width: 100%;
+    height: 480px;
+    min-height: 315px;
+    border: none;
+}
+
+/*SECCION TEXTO*/
+.card .text {
+    padding: 1.5em;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    background: #f9f9f9;
+    font-family: "Anta", sans-serif;
+    font-size: 30px;
+    font-style: italic;
+}
+
+.separador {
+    background-color: #00000000;
+    height: 30px;
+}
+
+/*LISTA PRODUCTOS EN ENLACES------------------------------------------
+Estilo de los productos que aparecen en el link de compras*/
+.product-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 1em;
+  }
+  
+  .product {
+    width: 120px;
+    text-align: center;
+    background-color: #f8f8f8;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+  
+  .product img {
+    max-width: 100px;
+    max-height: 100px;
+    object-fit: contain;
+    border-radius: 5px;
+    margin-bottom: 0.5em;
+  }
+  
+  .product p {
+    display: none;
+    font-size: 0.85em;
+    color: #333;
+    margin: 0;
+  }
+
+@media (max-width: 768px) {
+    .contenido {
+        grid-template-columns: 1fr;
+    }
+}
